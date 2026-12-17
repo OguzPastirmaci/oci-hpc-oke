@@ -62,7 +62,7 @@ locals {
   worker_gmc_pods_per_node  = local.use_gva ? local.worker_gmc_gva_ip_count : local.worker_gmc_max_pods_per_node
 
   runcmd_bootstrap = local.create_workers ? format(
-    "curl -sL -o /var/run/oke-ubuntu-cloud-init.sh https://raw.githubusercontent.com/oracle-quickstart/oci-hpc-oke/refs/heads/main/files/oke-ubuntu-cloud-init.sh && (bash /var/run/oke-ubuntu-cloud-init.sh '%v' '%v' '%v' || echo 'Error bootstrapping OKE' >&2)",
+    "curl -sL -o /var/run/oke-ubuntu-cloud-init.sh https://raw.githubusercontent.com/OguzPastirmaci/oci-hpc-oke/refs/heads/update-dranet-v1.6.0/files/oke-ubuntu-cloud-init.sh && (bash /var/run/oke-ubuntu-cloud-init.sh '%v' '%v' '%v' || echo 'Error bootstrapping OKE' >&2)",
     var.kubernetes_version, var.setup_credential_provider_for_ocir, local.hostname_override_effective
   ) : ""
 
