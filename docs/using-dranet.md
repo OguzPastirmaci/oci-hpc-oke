@@ -13,7 +13,7 @@ To install Dranet on a cluster that the stack did not create, see [Installing Dr
 
 The stack then:
 
-- Installs the Dranet Helm chart (`dranet_chart_version`, default `v1.5.0`) in the `kube-system` namespace, with `args.moveIBInterfaces=false`. Native InfiniBand NICs stay on the host for the OKE health checks.
+- Installs the Dranet Helm chart (`dranet_chart_version`, default `v1.6.0`) in the `kube-system` namespace, with `args.moveIBInterfaces=false`. Native InfiniBand NICs stay on the host for the OKE health checks.
 - Creates the DeviceClass `dra.net`.
 - Sets the RDMA subsystem to shared network namespace mode on worker nodes with RDMA NICs. A step (`files/rdma/rdma-netns.sh shared`) runs before the OKE bootstrap. It writes `options ib_core netns_mode=1` to `/etc/modprobe.d/ib_core.conf`, updates the initramfs, and runs `rdma system set netns shared`. The switch fails while any other network namespace exists, so the step retries it for up to 90 seconds. If it still fails, the node uses shared mode after its next reboot. Dranet claims fail in exclusive mode.
 
@@ -75,4 +75,4 @@ The Dranet tests run `all_reduce_perf` through Kueue (`kueue/`) or with MPI Oper
 
 Kueue does not check before admission that a node has free RDMA NICs. That check (`KueueDRADeviceFeasibility`) is an alpha feature and is off. If another pod holds the RDMA NICs of a node, the worker on that node stays `Pending`. Kueue evicts and requeues the job when its pods are not ready within 30 minutes (`waitForPodsReady`).
 
-For the child range, the published attributes, and the InfiniBand settings, see the [Dranet OKE documentation](https://github.com/kubernetes-sigs/dranet/blob/v1.5.0/site/content/docs/user/oci-oke-rdma.md).
+For the child range, the published attributes, and the InfiniBand settings, see the [Dranet OKE documentation](https://github.com/kubernetes-sigs/dranet/blob/v1.6.0/site/content/docs/user/oci-oke-rdma.md).

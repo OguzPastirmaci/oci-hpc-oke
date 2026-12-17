@@ -2616,7 +2616,7 @@ variables:
   dranet_chart_version:
     title: Dranet Helm chart version
     type: string
-    default: "v1.5.0"
+    default: "v1.6.0"
     visible: false
 
   # Slinky / Slurm Operator

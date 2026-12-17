@@ -417,7 +417,7 @@ variable "install_dranet" {
 }
 
 variable "dranet_chart_version" {
-  default     = "v1.5.0"
+  default     = "v1.6.0"
   type        = string
   description = "Dranet Helm chart version."
 }

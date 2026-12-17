@@ -64,7 +64,7 @@ Do these steps on each RDMA node:
 ## Step 2: Install Dranet
 
 ```sh
-helm install dranet oci://registry.k8s.io/networking/charts/dranet --version v1.5.0 \
+helm install dranet oci://registry.k8s.io/networking/charts/dranet --version v1.6.0 \
   --namespace kube-system
 ```
 
